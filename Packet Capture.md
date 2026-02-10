@@ -121,11 +121,17 @@ The inital Wi-Fi setup process is a 6-step procedure.
 1. Mobile device connects to camera getting for information.
 <br>
 2. Camera responds with model and serial number.
+
 ![Information Query Response](PacketCaptureAssets/Information_Query_Response.png)
+
 3. Mobile device requests a list of visible access points from the camera.
 <br>
 4. Camera scans for nearby access points, then responds with XML-formatted list.
+
 ![AP List Response](PacketCaptureAssets/AP_List_Response.png)
+
 5. Mobile device send the user-specified Wi-Fi credentials to the camera.
+
 ![Network Config PUT](PacketCaptureAssets/Network_Config_PUT.png)
+
 6. Camera acknowledges and switches to station mode.
