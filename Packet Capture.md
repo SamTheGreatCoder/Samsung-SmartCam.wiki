@@ -1,26 +1,26 @@
-As it currently stands, the only useful part for packet capture, was to reverse engineer the inital setup process the SmartCam app uses to send the Wi-Fi credentials to the device. It appears that once the camera is connected to the internet, the Smartcam app switches to communicating with the camera through the Smartcam servers, using the XMPP protocol, which is encrypted. At the moment I have been unsuccessful in trying to decrypt the XMPP TLS traffic.
+At the time of writing, wireless packet capture only proved useful, to reverse engineer the inital setup process in SmartCam app for sending the Wi-Fi credentials to the camera. It appears once the camera is connected to the internet, both being to communicate through the Smartcam servers, using encrypted XMPP. At the moment I have been unsuccessful in trying to decrypt the XMPP TLS traffic.
 
 ## TL:DR Version
 
 > [!NOTE] 
-> This was performed with an SNH-V6414BN
+> This was performed with an SNH-V6414BN. Steps are identical for other cameras currently marked as tested.
 
-SmartCam devices use WPA with TKIP for the setup wireless network. The PSK password is `smartcam`. The wireless driver seems to only allow one station to associate at a time. Once connected to the camera's setup Wi-Fi network, the app sends out a HTTP 1.1 GET Request to `http://192.168.123.1/information`. The camera returns the model number and serial number in XML format.
+SmartCam devices use WPA with TKIP for the setup wireless network. The PSK password is `smartcam`. The wireless driver seems to only allow one station to associate at a time. Once connected to the camera's setup Wi-Fi network, the app sends out an HTTP `GET` request to `http://192.168.123.1/information`. The camera responds with the model and serial number in XML format.
 
 > [!NOTE]
-> Due to discontinuation of services, I did not find out if the inital GET request to `http://192.168.123.1/information` is hardcoded or based on the default gateway address from DHCP.
+> Due to discontinuation of services, I did not find out if the inital `GET` request to `http://192.168.123.1/information` is hardcoded or based on the default gateway address from DHCP.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <Information>
     <modelID>SNH-V6414BN</modelID>
-    <SerialNumber>**(REDACTED)**</SerialNumber>
+    <SerialNumber>SerialNumber</SerialNumber>
 </Information>
 ```
 
-My assumption then is that the app checks the `modelID` value to see if it is eligible to be setup. (such as older models that were discontinued early)
+My assumption here is that the app checks the `modelID` value to see if it is eligible to be setup. (such as older models discontinued early)
 
-Following that, the SmartCam sends out another HTTP 1.1 GET request to `http://192.168.123.1/device/network/aplist`. This appears to hang for a moment as the camera performs a scan of nearby access points, before returning another XML formatted response.
+Following that, the SmartCam sends out another HTTP `GET` request to `http://192.168.123.1/device/network/aplist`. This appears to hang for a moment as the camera performs a scan of nearby access points, before returning another XML formatted response.
 
 ***TODO: What does WEP and None look like in the security field?***
 
@@ -48,7 +48,7 @@ Following that, the SmartCam sends out another HTTP 1.1 GET request to `http://1
 </Network>
 ```
 
-At this stage in the SmartCam app, the user is prompted to choose the Wi-Fi network they want to connect the camera to, and to enter the encryption password for it. Once the user confirms to connect, the mobile device sends an XML formatted, HTTP 1.1 PUT request to `http://192.168.123.1/device/network`, with the wireless credentials. 
+At this stage in the SmartCam app, the user is prompted to choose the Wi-Fi network they want to connect the camera to, and to enter the encryption password for it. Once the user confirms to connect, the mobile device sends an XML formatted, HTTP `PUT` request to `http://192.168.123.1/device/network`, with the wireless credentials.
 
 > [!WARNING]
 > This is sent in plain text, and over a WPA/TKIP connection with a common shared password, technically exposing your Wi-Fi credentials to anyone that could be snooping.
@@ -68,7 +68,7 @@ At this stage in the SmartCam app, the user is prompted to choose the Wi-Fi netw
 </Network>
 ```
 
-Once the camera starts to connect to Wi-Fi, the Smartcam app switches to XMPP over SmartCam servers, waiting for the camera to register itself and the useful part of wireless monitoring/packet capture ends here. The next part of setup in the app for the name and admin password for the camera are not done locally.
+Once the camera begins connecting to Wi-Fi, the SmartCam app switches to XMPP through SmartCam servers, waiting for the camera to register itself. The useful part of wireless packet capture ends here. The next part of setup in the app for the camera's admin password is not done locally.
 
 ## Wireshark (and airmon-ng)
 
@@ -77,27 +77,29 @@ Once the camera starts to connect to Wi-Fi, the Smartcam app switches to XMPP ov
 
 **Test system:** Microsoft Surface Pro 8, Intel AX201 (CNVio), running Manjaro, linux-surface kernel ```6.12.7-arch1-1-surface```, `iw` version `6.9`
 
-You'll need a wireless NIC and driver in your packet capture system, capable of both at minimum 802.11b and operating in monitor mode. Most mainline kernel drivers seem to support monitor mode, such as ```ath9k/ath10k/ath11k```, ```iwlwifi```, and ```mt76```. Broadcom capabilites seem to depend on the driver, while NDISWrapper may not be usable for this.
+### Capturing wireless packets using airmon-ng
+
+You will need a wireless NIC and driver in your packet capture system, capable of both at minimum 802.11b and operating in monitor mode. Most mainline kernel drivers seem to support monitor mode, such as ```ath9k/ath10k/ath11k```, ```iwlwifi```, and ```mt76```. Broadcom capabilites seem to depend on the driver, while NDISWrapper may not be usable for this.
 
 ```bash
 iw list
 ```
 
-In the output list, look in the ``Supported interface modes:`` section, below the ``Supported Ciphers:`` and ``Available/Configured Antennas:`` section. Specifically, look for a mention of ``monitor`` being a supported mode.
+In the output list, look in the `Supported interface modes:` section, below the `Supported Ciphers:` and `Available/Configured Antennas:` section. Specifically, look for a mention of `monitor` being a supported mode.
 
 ```bash
 * monitor
 ```
 
-Now the wireless NIC can be put into monitor mode. <b>Replace ``wlp0s20f3`` with the name of your wireless interface from something like `ip a`.</b>
+Now the wireless NIC can be put into monitor mode. **Replace `wlp0s20f3` with the name of your wireless interface from something like `ip a`.**
 
 ```bash
 airmon-ng start wlp0s20f3
 ```
 
-When I performed this, the wireless interface was renamed to `wlp0s20f3mon`. You'll need this updated interface name to actually start the capture with `airodump-ng` and to stop monitor mode when you're finished capturing packets.
+When I performed this, the wireless interface was renamed to `wlp0s20f3mon`. You will need this updated interface name to actually start the capture with `airodump-ng` and to stop monitor mode when you're finished capturing packets.
 
-To actually begin packet capturing, you'll need to find the broadcast SSID of the camera, the wireless channel it's being broadcast on, the name of wireless monitor interface, and a place to store the captured wireless packets.
+To actually begin packet capturing, you will need to find the broadcast SSID of the camera, the wireless channel it is being broadcast on, the name of wireless monitor interface, and a place to store the captured wireless packets.
 
 > [!NOTE]
 > 1. The MAC address printed on the camera will not be the same mac address used for the setup access point network. Eg. (00:16:6C:xx:xx:xx) became (02:16:6C:xx:xx:xx).
@@ -113,7 +115,7 @@ Replace `02:16:6C:xx:xx:xx` with the BSSID of your camera, `wlp0s20f3mon` with t
 
 > [!NOTE]
 > You can also initiate a capture using the MAC address of the device you're using to connect and setup the camera. Newer devices use MAC address randomization based on SSID and/or time. Disable that feature before choosing to capture packets this way.
-> ``airodump-ng --bssid 7C:10:C9:xx:xx:xx --channel 1 wlp0s20f3mon -w airodump.ng``
+> `airodump-ng --bssid 7C:10:C9:xx:xx:xx --channel 1 wlp0s20f3mon -w airodump.ng`
 
 ```
 CH  1 ][ Elapsed: 1 hour 51 mins ][ 2024-12-31 02:38 ][ WPA handshake: 02:16:6C:xx:xx:xx
@@ -128,36 +130,36 @@ CH  1 ][ Elapsed: 1 hour 51 mins ][ 2024-12-31 02:38 ][ WPA handshake: 02:16:6C:
  02:16:6C:xx:xx:xx  44:78:3E:xx:xx:xx  -44   54e- 6e     0   175468  EAPOL  PGZNG1
 ```
 
-After the camera connects to Wi-Fi app communication switches to the SmartCam servers over encrypted XMPP. The only immediately usefull part of setup to packet capture is connecting the camera to Wi-Fi.
+Once the camera starts connecting to Wi-Fi, app communication switches to the SmartCam servers over encrypted XMPP. The only immediately useful part of setup to packet capture is connecting the camera to Wi-Fi.
 
-### Analyzing the captured packets in Wireshark
+### Analyzing capture in Wireshark
 
-1. Open the file created by ```airodump``` in Wireshark.
-2. Right/secondary click the first 802.11 frame shown in the list (none of the properties about the packet apply here)
-3. Choose ```Protocol preferences``` > ```IEEE 802.11 Wireless LAN``` > ```Decryption Keys```.
-4. Add a new ```wpa-pwd``` key ```smartcam``` (matching the password for the SmartCam setup Wi-Fi network)
-5. Repeat step 3, but ensure that ```Enable decryption``` is checked, above the ```Decryption Keys``` option.
-6. Filter the Wireshark results with ```http```
+1. Open the file created by `airodump` in Wireshark.
+2. Secondary(/right) click the first 802.11 frame shown in the list (none of the properties about the packet apply here)
+3. Choose `Protocol preferences` > `IEEE 802.11 Wireless LAN` > `Decryption Keys`.
+4. Add a new `wpa-pwd` key `smartcam` (matching the password for the SmartCam setup Wi-Fi network)
+5. Repeat step 3, but ensure that `Enable decryption` is checked, above the `Decryption Keys` option.
+6. Filter the Wireshark results with `http`
 7. Done.
 
 ![Wireshark Filtered Results](PacketCaptureAssets/Wireshark_Filtered_Results.png)
 
-The inital Wi-Fi setup process is a 6-step procedure.
+The inital Wi-Fi setup process is a 6-step procedure:
 
-1. Setup device sends `GET` request for model/serial.
+1. Setup device sends a `GET` request for `/information`.
 
 2. Camera responds with model and serial number.
 
 ![Information Query Response](PacketCaptureAssets/Information_Query_Response.png)
 
-3. Setup device sends `GET` request for list of visible access points.
+3. Setup device sends a `GET` request for the camera's list of detected access points (`/device/network/aplist`).
 
 4. Camera scans for nearby access points, then responds with XML-formatted list.
 
 ![AP List Response](PacketCaptureAssets/AP_List_Response.png)
 
-5. Setup device `PUT` requests the user-specified Wi-Fi credentials.
+5. Setup device sends a `PUT` request with the user-specified Wi-Fi credentials.
 
 ![Network Config PUT](PacketCaptureAssets/Network_Config_PUT.png)
 
-6. Camera responds with `200` and switches to station mode.
+6. Camera (hopefully) responds with `200` and switches to station mode.
