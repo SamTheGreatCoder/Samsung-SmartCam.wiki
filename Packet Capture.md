@@ -113,19 +113,26 @@ Since after the camera connects to Wi-Fi and switches to communicating through t
 <br>
 <i>
 The following screenshots assume that you have perfromed the initial Wi-Fi setup on a single camera only once. 
-[[PacketCaptureAssets/Wireshark_Filtered_Results.png]]
+
 </i>
+
 ![Wireshark Filtered Results](PacketCaptureAssets/Wireshark_Filtered_Results.png)
+
 The inital Wi-Fi setup process is a 6-step procedure.
 <br>
+
 1. Mobile device connects to camera getting for information.
+
 <br>
+
 2. Camera responds with model and serial number.
 
 ![Information Query Response](PacketCaptureAssets/Information_Query_Response.png)
 
 3. Mobile device requests a list of visible access points from the camera.
+
 <br>
+
 4. Camera scans for nearby access points, then responds with XML-formatted list.
 
 ![AP List Response](PacketCaptureAssets/AP_List_Response.png)
