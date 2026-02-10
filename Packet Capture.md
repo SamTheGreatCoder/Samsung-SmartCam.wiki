@@ -113,6 +113,7 @@ Since after the camera connects to Wi-Fi and switches to communicating through t
 <br>
 <i>
 The following screenshots assume that you have perfromed the initial Wi-Fi setup on a single camera only once. 
+[[PacketCaptureAssets/Wireshark_Filtered_Results.png]]
 </i>
 <img src="https://raw.githubusercontent.com/SamTheGreatCoder/Samsung-SmartCam/main/Packet%20Capture/images/Wireshark_Filtered_Results.png" alt="Wireshark Filtered Results">
 The inital Wi-Fi setup process is a 6-step procedure.
