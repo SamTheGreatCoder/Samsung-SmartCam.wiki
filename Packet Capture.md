@@ -99,7 +99,7 @@ When I performed this, the wireless interface was renamed to `wlp0s20f3mon`. You
 
 To actually begin packet capturing, you'll need to find the broadcast SSID of the camera, the wireless channel it's being broadcast on, the name of wireless monitor interface, and a place to store the captured wireless packets.
 
-> ![NOTE]
+> [!NOTE]
 > 1. The MAC address printed on the camera will not be the same mac address used for the setup access point network. Eg. (00:16:6C:xx:xx:xx) became (02:16:6C:xx:xx:xx).
 > 2. In my tests, the camera uses channel 1 of the 2.4Ghz spectrum.
 > 3. A short term packet capture should not require a significant amount of storage, though longer capture sessions can extend into multiple hundreds of megabytes.
