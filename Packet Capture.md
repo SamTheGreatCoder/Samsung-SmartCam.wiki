@@ -75,11 +75,11 @@ Once the camera begins connecting to Wi-Fi, the SmartCam app switches to XMPP th
 > [!NOTE]
 > This is not an in-depth tutorial about how to use airmon-ng, Wireshark, or perform packet capturing. If you wish to recreate or build upon these results, you should be familar with concepts demonstrated here.
 
-**Test system:** Microsoft Surface Pro 8, Intel AX201 (CNVio), running Manjaro, linux-surface kernel ```6.12.7-arch1-1-surface```, `iw` version `6.9`
+**Test system:** Microsoft Surface Pro 8, Intel AX201 (CNVio), running Manjaro, linux-surface kernel `6.12.7-arch1-1-surface`, `iw` version `6.9`
 
 ### Capturing wireless packets using airmon-ng
 
-You will need a wireless NIC and driver in your packet capture system, capable of both at minimum 802.11b and operating in monitor mode. Most mainline kernel drivers seem to support monitor mode, such as ```ath9k/ath10k/ath11k```, ```iwlwifi```, and ```mt76```. Broadcom capabilites seem to depend on the driver, while NDISWrapper may not be usable for this.
+You will need a wireless NIC and driver in your packet capture system, capable of both at minimum 802.11b and operating in monitor mode. Most mainline kernel drivers seem to support monitor mode, such as `ath9k/ath10k/ath11k`, `iwlwifi`, and `mt76`. Broadcom capabilites seem to depend on the driver, while NDISWrapper may not be usable for this.
 
 ```bash
 iw list
