@@ -53,7 +53,7 @@ At this stage in the SmartCam app, the user is prompted to choose the Wi-Fi netw
 > [!WARNING]
 > This is sent in plain text, and over a WPA/TKIP connection with a common shared password, technically exposing your Wi-Fi credentials to anyone that could be snooping.
 
-**TODO: What do WEP and None look like in the security field? If `fromDHCP` is set to false, is it possible to send a static IP configuration?**
+***TODO: What does WEP and None look like in the security field? If `fromDHCP` is set to false, is it possible to send a static IP configuration?***
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
