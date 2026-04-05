@@ -1,6 +1,7 @@
 # SmartCam Control Endpoints
 
-Current working directory: `/work/www/htdocs_webon/stw-cgi-rest/`
+> [!NOTE]
+> (Seemingly) working directory: `/work/www/htdocs_webon/stw-cgi-rest/`
 
 This appears to be the directory where are all of the available control endpoints are documented. You can look for yourself under the extracted firmwre dump in the `Firmware Dumps` folder in the repository.
 
@@ -26,32 +27,59 @@ The list of files in the working directory are as shows:
 
 `transfer.php` - Email notifications, subscription(???)
 
-## Using `curl` to GET/PUT from the camera
+## Using `cURL`
 
-### *EXAMPLE:* Enable automatic night vision, without changing the WDR setting
+> [!NOTE]
+> This is for POSIX/compliant `cURL`, not the `Invoke-WebRequest` Powershell cmdlet.
 
-**Note:** Change the IP address to the IP address of your camera, and change password to the admin password set on your camera. The username of admin should not need to changed as the camera does not seemingly permit other user IDs except admin.
+`-X PUT` to change settings
 
-```shell
-curl -X PUT -d '{"Channel":"0","DayNightMode":"Auto"}' --digest -u admin:password http://192.168.0.243/stw-cgi-rest/image/camera
+`-X GET` to query settings
+
+### *EXAMPLE:* Set (PUT) target exposure to `60`
+
+```bash
+#!/bin/bash
+
+# Change IP address to your camera's
+ADDRESS="192.168.0.79"
+
+DATA="{"Channel":"0","Brightness":"40"}"
+
+# Change IP address to your camera's
+ADDRESS="192.168.0.79"
+
+MENU="image"
+SUBMENU="imageenhancements"
+
+# Forseeably, the username will only ever be `admin`
+USERNAME="admin"
+read -sp "Password: " PASSWORD
+
+curl -X PUT -d $DATA --digest -u $USERNAME:$PASSWORD http://$ADDRESS/stw-cgi-rest/$MENU/$SUBMENU
 ```
 
-### *EXAMPLE:* Retrieve the camera's model and serial number string
+### *EXAMPLE:* Query (GET) current target exposure
 
-```shell
-curl -X GET --digest -u admin:password http://192.168.0.243/information
+```bash
+#!/bin/bash
+
+# Change IP address to your camera's
+ADDRESS="192.168.0.79"
+
+MENU="image"
+SUBMENU="imageenhancements"
+
+# Forseeably, the username will only ever be `admin`
+USERNAME="admin"
+read -sp "Password: " PASSWORD
+
+curl -X GET --digest -u $USERNAME:$PASSWORD http://$ADDRESS/stw-cgi-rest/$MENU/$SUBMENU
 ```
 
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<Information><modelID>SNH-V6414BN</modelID><SerialNumber>[REDACTED]</SerialNumber></Information>
-```
-
-## Using `python` to GET/PUT from the camera
+## Using `python`
 
 *Disclaimer: This code was written in assistance from an AI LLM system. Operation of this script appears to be sane, but always remember to personally inspect code before executing it.*
-
-**Note:** Change the IP address to the IP address of your camera, and change password to the admin password set on your camera. The username of admin should not need to changed as the camera does not seemingly permit other user IDs except admin.
 
 ### *EXAMPLE:* Reset camera to factory defaults
 
@@ -164,3 +192,6 @@ print(response.status_code)
 print(response.headers)
 print(response.text)
 ```
+## Using `Powershell`
+
+`TODO` - just use Python/POSIX cURL in the meantime.
