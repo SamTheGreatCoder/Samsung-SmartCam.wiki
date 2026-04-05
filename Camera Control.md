@@ -46,9 +46,6 @@ ADDRESS="192.168.0.79"
 
 DATA="{"Channel":"0","Brightness":"40"}"
 
-# Change IP address to your camera's
-ADDRESS="192.168.0.79"
-
 MENU="image"
 SUBMENU="imageenhancements"
 
