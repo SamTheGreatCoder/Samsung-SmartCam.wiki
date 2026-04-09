@@ -3,7 +3,7 @@
 > [!NOTE]
 > (Seemingly) working directory: `/work/www/htdocs_webon/stw-cgi-rest/`
 
-This appears to be the directory where are all of the available control endpoints are documented. You can look for yourself under the extracted firmwre dump in the `Firmware Dumps` folder in the repository.
+This appears to be the directory where are all of the available control endpoints are documented. Refer to the extracted firmwre dump in the `Firmware Dumps` folder in the repository.
 
 Each `php` file has multiple submenus you'll need to separetely query in order to GET/PUT configuration.
 
@@ -36,7 +36,7 @@ The list of files in the working directory are as shows:
 
 `-X GET` to query settings
 
-### *EXAMPLE:* Set (PUT) target exposure to `60`
+### *EXAMPLE:* Set (PUT) target exposure to `40`
 
 ```bash
 #!/bin/bash
@@ -80,7 +80,7 @@ curl -w "\n%{http_code}\n" -X GET --digest -u $USERNAME:$PASSWORD http://$ADDRES
 
 ## Using `python`
 
-### *EXAMPLE:* Set (PUT) target exposure to `60`
+### *EXAMPLE:* Set (PUT) target exposure to `40`
 
 ```python
 import requests
