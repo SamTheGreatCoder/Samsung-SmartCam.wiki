@@ -72,7 +72,7 @@ Each camera has only 1 "channel" (image sensor), and the count starts from 0. Se
 
 *Set the exposure to `72`%.*
 
-## `flip` submenu
+## Flip submenu
 
 ### `HorizontalFlipEnable` (Mirror camera view horizontally)
 
@@ -110,7 +110,7 @@ Each camera has only 1 "channel" (image sensor), and the count starts from 0. Se
 
 *Flips the image horizontally (mirror), and orients the view right side up. (Such as viewing through the reflection of a mirror)*
 
-## `overlay` submenu
+## Overlay submenu
 
 ### `TimeEnable` (Watermark camera feed with timestamp)
 
