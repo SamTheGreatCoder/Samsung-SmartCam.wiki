@@ -1,8 +1,8 @@
 # SmartCam Control Endpoints - Image Settings (image.php)
 
-All submenus only accept `GET`/`PUT` requests, unless otherwise noted. Any other request returns a 405 error.
+All submenus only accept `GET`/`PUT` requests. Any other request type returns a `405` error.
 
-Each camera has only 1 "channel" (image sensor), and the count starts from 0. Setting `Channel` for any `PUT` request is **required** and **must** be set to `0`, otherwise it returns a 400 error.
+Each camera has only 1 "channel" (image sensor), and the count starts from 0. Setting `Channel` for any `PUT` request is ***required*** and ***must*** be set to `0`, otherwise it returns a `400` error.
 
 ## Camera submenu
 
@@ -70,7 +70,7 @@ Each camera has only 1 "channel" (image sensor), and the count starts from 0. Se
 {"Channel":"0","Brightness":"72"}
 ```
 
-*Set the exposure to `72`%.*
+*Sets the exposure to `72`%.*
 
 ## Flip submenu
 
@@ -95,10 +95,10 @@ Each camera has only 1 "channel" (image sensor), and the count starts from 0. Se
 ### Example `GET` request - `/stw-cgi-rest/image/flip`
 
 ```json
-{"Channel.0.HorizontalFlipEnable":false,"Channel.0.VerticalFlipEnable":false}
+{"Channel.0.HorizontalFlipEnable":false,"Channel.0.VerticalFlipEnable":true}
 ```
 
-*Horizontal (mirror) flip is disabled, and vertical (upside down) flip is disabled.*
+*Horizontal (mirror) flip is disabled, and vertical (upside down) flip is enabled.*
 
 ---
 
@@ -120,7 +120,7 @@ Each camera has only 1 "channel" (image sensor), and the count starts from 0. Se
 
 `true`: Timestamps are "burned-in" to camera feeds.
 
-### Example `GET` request - `/stw-cgi-rest/image/overlay` 
+### Example `GET` request - `/stw-cgi-rest/image/overlay`
 
 ```json
 {"Channel.0.TimeEnable":true}
@@ -137,7 +137,6 @@ Each camera has only 1 "channel" (image sensor), and the count starts from 0. Se
 ```
 
 *Date and time will not be overlayed in all video streams.*
-
 
 ## Extra information
 
