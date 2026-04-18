@@ -3,6 +3,15 @@
 > [!NOTE]
 > Firmware layouts vary greatly between model families. In spite of this, some models may seem identical.
 
+## Using `binwalk`
+
+```
+$ > binwalk snhv6435dn.tgz
+```
+
+> [!NOTE]
+> Replace `snhv6435dn.tgz` with the appropiate filename.
+
 ## `binwalk` on SNH-V6410PN
 
 | DECIMAL | HEXADECIMAL | DESCRIPTION |
@@ -60,3 +69,7 @@ Download instructions:
 1. View XML file to find the file name for the model number (use either the one located in this folder or downloading from the URL above)
 2. Replace `firmware.xml` in the link to the file name of your choosing
 - Example: http://www.samsungsmartcam.com/firmware/snhv6410pn.tgz
+
+## Credits
+
+Thank you to Matt Brown's [existing article](https://brownfinesecurity.com/blog/hanwha-firmware-file-decryption), where the scheme for the firmware password for these Hanwha Wisenet cameras was figured out.
