@@ -19,7 +19,7 @@ I still have a collection of these fullly functional cameras actively in use, an
 ## What works?
 
 > [!NOTE]
-> So far, these features have been tested on SNH-V6410BN/SNH-V6414BN/SNH-V6430BN models. Please share any other test results through the issue tracker.
+> So far, these features have been tested on SNH-V6410BN/SNH-V6414BN/SNH-V6431BN models. Please share any other test results through the issue tracker.
 
 - Connecting the device to Wi-Fi from a factory default state (WPA2 security with DHCP is the only tested method right now. None/WEP should work like normal, additionally, static IP address assignment may be possible.) **(TODO: Document)**
 - Setting the `admin` user account password after successfully joining the camera to Wi-Fi. (RTSP server and streams become active after this) **(TODO: Document)**
