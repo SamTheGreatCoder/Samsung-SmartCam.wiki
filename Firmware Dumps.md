@@ -1,18 +1,15 @@
 # Firmware Extraction
 
 > [!NOTE]
-> Firmware layouts vary greatly between model families. In spite of this, some models may seem identical.
+> Firmware image layouts vary between model families.
 
-## Using `binwalk`
-
-```
-$ > binwalk snhv6435dn.tgz
-```
+## `.tar.gz` firmware archive
 
 > [!NOTE]
-> Replace `snhv6435dn.tgz` with the appropiate filename.
+> The following model(s) use this firmware scheme:
+> SNH-1010, SNH-1011, SNH-1011NV, SNH-C6417BN, SNH-E6110BN, SNH-E6411BN, SNH-E6440BN, SNH-P6410BN, SNH-V6110BN, SNH-V6410PN, SNH-V6414BN, SNH-V6430BN, SNH-V6431BN, SNW-R0210SW, SNH-P6415BN (decrypted), SNH-P6416BN (decrypted), SNH-V6435DN (decrypted)
 
-## `binwalk` on SNH-V6410PN
+### `binwalk` on SNH-V6410PN
 
 | DECIMAL | HEXADECIMAL | DESCRIPTION |
 | -------- | -------- | -------- |
@@ -20,7 +17,13 @@ $ > binwalk snhv6435dn.tgz
 
 *This firmware image is just a `.tar.gz` archive, which can be opened in any supported file extraction utility.*
 
-## `binwalk` on SNW-R0130BW
+## Unencrypted firmware image
+
+> [!NOTE]
+> The following model(s) use this firmware scheme:
+> SNW-R0130BW
+
+### `binwalk` on SNW-R0130BW
 
 | DECIMAL | HEXADECIMAL | DESCRIPTION |
 | - | - | - |
@@ -42,34 +45,55 @@ $ > binwalk snhv6435dn.tgz
 | 5012236 | 0x4C7B0C | CRC32 polynomial table, big endian |
 | 5311652 | 0x510CA4 | Copyright text: "COPYRIGHT HANWHA TECHWIN " |
 
-*Despite being a `.tgz` file, based on this format, it certainly will not open in a standard archive utility.*
+*Despite being a `.tgz` file, it certainly will not open in a standard archive utility.*
 
-### (Tested on a SNH-V6410PN)
+## Encrypted firmware image
 
-### Linux:
-1. Setup python virtual environment for ubi_reader
-- ``python3 -m venv ./ubi_reader-venv``
-- ``source ./ubi_reader-venv/bin/activate``
-- ``pip install ubi-reader``
-2. Use `ubi-reader` to extract the root filesystem from the `ubifs` image (run inside the directory for the extracted firmware image)
-- ``ubireader_extract_files ./ubifs``
-3. Extracted root file system is in `./ubifs-root/(numbers)/rootfs`
-- `(numbers)` varies depending on the firmware image, it is not a variable
-### Windows:
+> [!NOTE]
+> The following models use this firmware scheme:
+> SNH-P6415BN, SNH-P6416BN, SNH-V6435DN, SNS-R0810W
 
+> [!WARNING]
+> The SNS-R0810W uses a different encryption method than shown here. Decryption efforts have been unsuccessful so far.
 
-## Download yourself (website fails DNS lookup as of 2/6/25 - this method no longer works):
+### `binwalk` on SNH-P6416BN
 
-While not officially "dumps" these were publically (last downloaded December 31, 2024) available firmware update archives from the SmartCam servers.
+| DECIMAL | HEXADECIMAL | DESCRIPTION |
+| - | - | - |
+| 0 | 0x0 | OpenSSL encryption, salt: 0x65645F5FD83FCEA4 |
+
+*Despite having a `.tgz` extension, it also will not open in a standard archive utility. `binwalk` is also unable to extract anything in the archive's current state, as it must be decrypted first.*
+
+### Decrypting firmware
+
+*Thank you to Matt Brown's article at [Brown Fine Security](https://brownfinesecurity.com/blog/hanwha-firmware-file-decryption), for solving the formula used for the encryption password.*
+
+The encryption password starts with `HTW` (short for `Hanwha Techwin`?), then followed by the capitalized string of the model, including a `-` after the first three characters (model family?).
+
+You can use OpenSSL to perform the decryption:
+
+`openssl aes-256-cbc -d -md md5 -k "HTWSNH-P6416BN" -in snhp6416bn.tgz -out snhp6416bn_decrypted.tgz`
+
+### `binwalk` on decrypted SNH-P6416BN
+
+| DECIMAL | HEXADECIMAL | DESCRIPTION |
+| - | - | - |
+| 0 | 0x0 | gzip compressed data, operating system: Unix, timestamp: 2020-01-21 05:47:26, total size: 46404062 byte |
+
+## Download firmware archives
+
+> [!WARNING]
+> `samsungsmartcam.com` fails DNS lookups as of 2025/02/06 - this method no longer works.
+
+These *were* publically (last downloaded December 31, 2024) available firmware update archives from the SmartCam servers.
 
 http://www.samsungsmartcam.com/firmware/firmware.xml
 (found in `/work/www/htdocs_webon/stw-cgi-rest/system.php`)
 
 Download instructions: 
+
 1. View XML file to find the file name for the model number (use either the one located in this folder or downloading from the URL above)
+
 2. Replace `firmware.xml` in the link to the file name of your choosing
+
 - Example: http://www.samsungsmartcam.com/firmware/snhv6410pn.tgz
-
-## Credits
-
-Thank you to Matt Brown's [existing article](https://brownfinesecurity.com/blog/hanwha-firmware-file-decryption), where the scheme for the firmware password for these Hanwha Wisenet cameras was figured out.
