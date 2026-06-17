@@ -108,7 +108,9 @@ Download instructions:
 
 - Example: http://www.samsungsmartcam.com/firmware/snhv6410pn.tgz
 
-## 2024/12/31 `http://www.samsungsmartcam.com/firmware/firmware.xml`
+## SmartCam firmware update XML file
+
+### 2024/12/31 `http://www.samsungsmartcam.com/firmware/firmware.xml`
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?> 
