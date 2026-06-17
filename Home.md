@@ -17,12 +17,12 @@ I still have a collection of these fullly functional cameras actively in use, an
 > [!NOTE]
 > Currently, features are tested on SNH-V6410BN/SNH-V6414BN/SNH-V6431BN models. Please share other test results through the issue tracker/discussions.
 
-- Device setup from factory default state - *TODO: Document*
+- Device setup from factory default state - ***TODO: Document***
   - Includes joining Wi-Fi - *(see the "Packet Capture" labeled section in the meantime)*
   - Set `admin` account password after joining the device to Wi-Fi (all device functions become active following this)
 - Controlling various settings of the camera - *See "Camera Control" labeled sections of the wiki.*
-- Multiple quality streams from the cameras over RTSP **(TODO: Document)**
-- Two-way audio through RTSP/ONVIF Profile T (Tested with [go2rtc](https://github.com/AlexxIT/go2rtc?tab=readme-ov-file#two-way-audio)) **(TODO: Document)**
+- Multiple quality streams from the cameras over RTSP - ***(TODO: Document)***
+- Two-way audio via RTSP/ONVIF `Profile T` (Tested with [go2rtc](https://github.com/AlexxIT/go2rtc?tab=readme-ov-file#two-way-audio)) - ***(TODO: Document)***
 
 ## What may not work?
 

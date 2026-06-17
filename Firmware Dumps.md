@@ -17,6 +17,8 @@
 
 *This firmware image is just a `.tar.gz` archive, which can be opened in any supported file extraction utility.*
 
+---
+
 ## Unencrypted firmware image
 
 > [!NOTE]
@@ -47,6 +49,8 @@
 
 *Despite being a `.tgz` file, it certainly will not open in a standard archive utility.*
 
+---
+
 ## Encrypted firmware image
 
 > [!NOTE]
@@ -64,6 +68,8 @@
 
 *Despite having a `.tgz` extension, it also will not open in a standard archive utility. `binwalk` is also unable to extract anything in the archive's current state, as it must be decrypted first.*
 
+---
+
 ### Decrypting firmware
 
 *Thank you to Matt Brown's article at [Brown Fine Security](https://brownfinesecurity.com/blog/hanwha-firmware-file-decryption), for solving the formula used for the encryption password.*
@@ -74,11 +80,15 @@ You can use OpenSSL to perform the decryption:
 
 `openssl aes-256-cbc -d -md md5 -k "HTWSNH-P6416BN" -in snhp6416bn.tgz -out snhp6416bn_decrypted.tgz`
 
+---
+
 ### `binwalk` on decrypted SNH-P6416BN
 
 | DECIMAL | HEXADECIMAL | DESCRIPTION |
 | - | - | - |
 | 0 | 0x0 | gzip compressed data, operating system: Unix, timestamp: 2020-01-21 05:47:26, total size: 46404062 byte |
+
+---
 
 ## Download firmware archives
 

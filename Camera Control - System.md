@@ -9,8 +9,15 @@ All submenus only accept `GET`/`PUT` requests, and any other request type return
 
 ### Example `GET` request - `/stw-cgi-rest/system/deviceinfo`
 
+> [!NOTE]
+> Newlines were manually inserted to improve readability.
+
 ```json
-{"Model":"SNH-V6410PN","SerialNumber":"xxxxxxxxxxxxxxx","FirmwareVersion":"1.18_180413","BuildDate":"2018.04.13","DeviceType":"NWC","ConnectedMACAddress":"00:16:6C:xx:xx:xx"}
+{"Model":"SNH-V6410PN",
+"SerialNumber":"xxxxxxxxxxxxxxx",
+"FirmwareVersion":"1.18_180413",
+"BuildDate":"2018.04.13",
+"DeviceType":"NWC","ConnectedMACAddress":"00:16:6C:xx:xx:xx"}
 ```
 
 ## Date submenu
@@ -21,7 +28,7 @@ All submenus only accept `GET`/`PUT` requests, and any other request type return
 ### `SyncType`
 
 >[!NOTE]
-> While there is code for it, the REST API only allows setting NTP.
+> While there is code for other options, the REST API only allows setting NTP.
 
 **Type**: `String`
 
@@ -104,8 +111,16 @@ All submenus only accept `GET`/`PUT` requests, and any other request type return
 
 ### Example `GET` request - *`/stw-cgi-rest/system/date`*
 
+> [!NOTE]
+> Newlines were manually inserted to improve readability.
+
 ```json
-{"LocalTime":"2020-09-12 04:20:30","UTCTime":"2020-09-12 11:20:30","SyncType":"NTP","DSTEnable":true,"TimeZoneIndex":4,"POSIXTimeZone":"STWT8STWST,M3.2.0\/2,M11.1.0\/2:0:0"}
+{"LocalTime":"2020-09-12 04:20:30",
+"UTCTime":"2020-09-12 11:20:30",
+"SyncType":"NTP",
+"DSTEnable":true,
+"TimeZoneIndex":4,
+"POSIXTimeZone":"STWT8STWST,M3.2.0\/2,M11.1.0\/2:0:0"}
 ```
 
 ### Example `PUT` request - *`/stw-cgi-rest/system/date`*
@@ -158,13 +173,15 @@ TODO
 TODO
 ```
 
+---
+
 ## Firmware Update submenu
 
 > [!WARNING]
 > TO FIX: functionality not yet verified.
 
 > [!WARNING]
-> Not sure how this works considering the servers are no longer accessible. Since requests are made over plain HTTP, rebinding the DNS entry to a  different address should work.
+> This feature will not work considering SmartCam servers are no longer accessible. Since requests are made over plain HTTP, rebinding the DNS entry to a  different address should work.
 
 ### `Type`
 

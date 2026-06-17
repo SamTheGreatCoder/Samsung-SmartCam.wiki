@@ -97,14 +97,14 @@ Each camera has only 1 "channel" (image sensor), and the count starts from 0. Se
 >[!NOTE]
 > Only `Preset` or `PresetName` can be included in a request, not both. Including both returns a `400` error.
 
-### `Preset`
+### `Preset` *(number)*
+
+> [!NOTE]
+> The limit is dependent on the `Preset` being enabled, which falls back to what presets are available in `PTZ Config`. The code limits the range from `1` to `M_PRESET_COUNT`, which happens to be `3` with the SNH-V6410PN.
 
 **Type**: `String`(?)/`Integer`
 
 **Valid Range:** From `1`to `3`
-
-> [!NOTE]
-> The limit is dependent on the `Preset` being enabled, which falls back to what presets are available in `PTZ Config`. The code limits the range from `1` to `M_PRESET_COUNT`, which happens to be `3` with the SNH-V6410PN.
 
 ---
 
@@ -121,4 +121,4 @@ Each camera has only 1 "channel" (image sensor), and the count starts from 0. Se
 {"Channel":"0","PresetName":"Name2"}
 ```
 
-*Move the camera to the `Name2` preset.*
+*Pan/Tilt the camera to the `Name2` preset.*

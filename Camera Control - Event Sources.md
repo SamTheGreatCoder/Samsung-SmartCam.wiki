@@ -15,6 +15,9 @@ All submenus only accept `GET`/`PUT` requests. Any other request type returns a 
 
 ### `DetectionType`
 
+> [!WARNING]
+> `"IntelligentVideo"` and`"MDandIV"` is disabled (commented-out) in the factory firmware
+
 **Type:** `Integer`(/`String`?)
 
 `0`: `"Motion Detection"` *(Classic motion detection)*
@@ -79,9 +82,9 @@ All submenus only accept `GET`/`PUT` requests. Any other request type returns a 
 
 **Type:** `Integer`(/`String`?)
 
-`0`/`"Outside"`: ROI boxes are excluded from motion detection (motion inside the box is ignored)[]
+`0`: `"Outside"` *(ROI boxes are excluded from motion detection, so motion inside the box is ignored)*
 
-`1`/`"Inside"`: Only boxes are used for motion detection (areas not covered by box are ignored)
+`1`: `"Inside"`: *(Only boxes are used for motion detection, so areas not covered by box are ignored)*
 
 ---
 
@@ -136,13 +139,13 @@ TODO
 ## Audio Detection submenu
 
 > [!WARNING]
-> Incomplete - functionality not yet verified.
+> TO FIX: functionality not yet verified.
 
 ### `Enable`
 
 **Type:** `Boolean`
 
-`0`/`False`: Do not triger any events from noise levels
+`0`/`False`: Do not triger any events from noise levels.
 
 `1`/`True`: Triger an event when sound is detected above the configured`InputThresholdLevel`.
 

@@ -20,7 +20,7 @@ Each camera has only 1 "channel" (speaker/microphone), and the count starts from
 {"Channel.0.Gain":3}
 ```
 
-*Microphone gain is set to `3`*
+*Microphone gain is set to `3`.*
 
 ---
 
@@ -84,8 +84,10 @@ Each camera has only 1 "channel" (speaker/microphone), and the count starts from
 *The camera will record in 720p resolution to the microSD card.*
 
 > [!NOTE]
+>
 > Profile `4` over RTSP is a 15fps, 720p, H.264 Main Profile, with U-LAW PCM audio stream.
-> Profile `3` over RTSP is a MJPEG Baseline stream, also with the same U-LAW PCM audio.
+>
+> Profile `3` over RTSP is a MJPEG Baseline stream, with the same U-LAW PCM audio.
 
 ---
 

@@ -25,7 +25,7 @@ Each camera has only 1 "channel" (image sensor), and the count starts from 0. Se
 ### `OverWrite`
 
 > [!WARNING]
-> TO FIX: I do not have an SD card in my camera so any PUT request involving `OverWrite` returns a `400`, no matter the value set. I will put a card in later to observe behavior.
+> TO FIX: I do not have a mciroSD card in my camera so any PUT request involving `OverWrite` returns a `400`, no matter the value set. I will put a card in later to observe behavior.
 
 **Type:** `Boolean`
 

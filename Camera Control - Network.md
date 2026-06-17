@@ -13,19 +13,19 @@ All submenus only accept `GET`/`PUT` requests, and any other request type return
 
 `"Manual"`: Static IPv4 address assignment
 
->[!NOTE]
+> [!NOTE]
 > `IPv4Address`, `IPv4PrefixLength`, and `IPv4Gateway` ***must*** be included in the same `PUT` request.
 
 `"DHCP"`: Automatically configure IPv4 from DHCP
 
->[!NOTE]
+> [!NOTE]
 > `IPv4Address`, `IPv4PrefixLength`, and `IPv4Gateway` ***cannot*** be included in the `PUT` request.
 
 ---
 
 ### `IPV4Address` *(Staticly assigned IPv4 address)*
 
->[!NOTE]
+> [!NOTE]
 > Do ***not*** include this case when configuring `IPv4Type` to `1`/`DHCP`.
 
 **Type**: `String`
@@ -34,6 +34,7 @@ All submenus only accept `GET`/`PUT` requests, and any other request type return
 
 ### `IPv4Gateway` *(IPv4 address for the network's router/gateway)*
 
+> [!NOTE]
 > Do ***not*** include this case when configuring `IPv4Type` to `1`/`DHCP`.
 
 **Type**: `String`
@@ -42,6 +43,7 @@ All submenus only accept `GET`/`PUT` requests, and any other request type return
 
 ### `IPv4PrefixLength` *(Subnet mask in number of bits)*
 
+> [!NOTE]
 > Do ***not*** include this case when configuring `IPv4Type` to `1`/`DHCP`.
 
 **Type**: `Integer`
@@ -53,7 +55,7 @@ All submenus only accept `GET`/`PUT` requests, and any other request type return
 ### Example `GET` request - *`/stw-cgi-rest/network/interface`*
 
 > [!NOTE]
-> The broadcast address is not displaying corectly.
+> The broadcast address is not listing corectly.
 
 ```json
 {"InterfaceName":"Network1","MACAddress":"1A:2B:3C:4D:5E:6F","LinkStatus":"Connected","InterfaceType":"Ethernet","BroadcastAddress":"127.0.0.1","IPv4Type":"DHCP","IPv4Address":"192.168.0.123","IPv4PrefixLength":24,"IPv4Gateway":"192.168.0.1"}
@@ -66,7 +68,7 @@ All submenus only accept `GET`/`PUT` requests, and any other request type return
 ### Example `PUT` request - *`/stw-cgi-rest/network/interface`*
 
 ```json
-???
+TODO
 ```
 
 ---
@@ -130,11 +132,21 @@ All submenus only accept `GET`/`PUT` requests, and any other request type return
 
 ---
 
-### Example `GET` request - *`/stw-cgi-rest/network/wifi/scan/`*
+### Example `GET` request - *`/stw-cgi-rest/network/wifi/scan`*
+
+> [!NOTE]
+> SSID have been rewritten generically for privacy, and newlines were manually inserted to improve readability.
 
 ```json
 [
-{"AvailableNetworks.1.SSID":"Wifi1","AvailableNetworks.1.SecurityMode":"PSK","AvailableNetworks.1.SignalStrength":60},{"AvailableNetworks.2.SSID":"Wifi2","AvailableNetworks.2.SecurityMode":"PSK","AvailableNetworks.2.SignalStrength":56},{"AvailableNetworks.3.SSID":"Wifi3","AvailableNetworks.3.SecurityMode":"PSK","AvailableNetworks.3.SignalStrength":52},{"AvailableNetworks.4.SSID":"Wifi4","AvailableNetworks.4.SecurityMode":"PSK","AvailableNetworks.4.SignalStrength":48},{"AvailableNetworks.5.SSID":"Wifi5","AvailableNetworks.5.SecurityMode":"PSK","AvailableNetworks.5.SignalStrength":90},{"AvailableNetworks.6.SSID":"Wifi6","AvailableNetworks.6.SecurityMode":"PSK","AvailableNetworks.6.SignalStrength":60},{"AvailableNetworks.7.SSID":"Wifi7","AvailableNetworks.7.SecurityMode":"PSK","AvailableNetworks.7.SignalStrength":44},{"AvailableNetworks.8.SSID":"Wifi8","AvailableNetworks.8.SecurityMode":"PSK","AvailableNetworks.8.SignalStrength":48}
+{"AvailableNetworks.1.SSID":"Wifi1","AvailableNetworks.1.SecurityMode":"PSK","AvailableNetworks.1.SignalStrength":60},
+{"AvailableNetworks.2.SSID":"Wifi2","AvailableNetworks.2.SecurityMode":"PSK","AvailableNetworks.2.SignalStrength":56},
+{"AvailableNetworks.3.SSID":"Wifi3","AvailableNetworks.3.SecurityMode":"PSK","AvailableNetworks.3.SignalStrength":52},
+{"AvailableNetworks.4.SSID":"Wifi4","AvailableNetworks.4.SecurityMode":"PSK","AvailableNetworks.4.SignalStrength":48},
+{"AvailableNetworks.5.SSID":"Wifi5","AvailableNetworks.5.SecurityMode":"PSK","AvailableNetworks.5.SignalStrength":90},
+{"AvailableNetworks.6.SSID":"Wifi6","AvailableNetworks.6.SecurityMode":"PSK","AvailableNetworks.6.SignalStrength":60},
+{"AvailableNetworks.7.SSID":"Wifi7","AvailableNetworks.7.SecurityMode":"PSK","AvailableNetworks.7.SignalStrength":44},
+{"AvailableNetworks.8.SSID":"Wifi8","AvailableNetworks.8.SecurityMode":"PSK","AvailableNetworks.8.SignalStrength":48}
 ]
 ```
 
