@@ -1,34 +1,49 @@
 # SmartCam Control Endpoints - I/O Settings (io.php)
 
-All submenus only accept `GET`/`PUT` requests. Any other request type returns a `405` error.
+All submenus only accept `GET`/`PUT` requests, and any other request type returns a `405` error, unless otherwise noted.
 
 ## Other Outputs submenu
 
+> [!WARNING]
+> TO FIX: functionality not yet verified.
+
 ### `StatusLED`
 
-**Type:** `???`
+**Type:** `String`
 
-`???`: Status LED on
+`"On"`: Status LED on
 
-`???`: Status LED off
+`"Off"`: Status LED off
 
-### Example `GET` request - `/stw-cgi-rest/io/otherouptuts`
+---
+
+### Example `GET` request - *`/stw-cgi-rest/io/otherouptuts`*
 
 ```json
+{"StatusLED.State":"On"}
 ```
 
 *Status LED is enabled.*
 
 ---
 
-### Example `PUT` request - `/stw-cgi-rest/io/otheroutputs`
+### Example `PUT` request - *`/stw-cgi-rest/io/otheroutputs`*
 
 ```json
+{"StatusLED.State":"Off"}
 ```
 
 *Disable the Status LED.*
 
+---
+
 ## Lullaby submenu
+
+> [!WARNING]
+> TO FIX: functionality not yet verified.
+
+> [!NOTE]
+> This submenu only accepts `PUT` requests. Any other request type returns an `405` error code.
 
 ### `Mode`
 
@@ -52,16 +67,7 @@ All submenus only accept `GET`/`PUT` requests. Any other request type returns a 
 
 ---
 
-### Example `GET` request - `/stw-cgi-rest/io/lullaby`
-
-```json
-```
-
-*The camera is not playing any internal audio.*
-
----
-
-### Example `PUT` request - `/stw-cgi-rest/io/lullaby`
+### Example `PUT` request - *`/stw-cgi-rest/io/lullaby`*
 
 ```json
 {"Mode":"Start","FileName":"Alarm-Siren.wav"}

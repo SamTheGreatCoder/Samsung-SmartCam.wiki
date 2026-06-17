@@ -1,15 +1,17 @@
 # SmartCam Control Endpoints
 
 > [!NOTE]
-> (Seemingly) working directory: `/work/www/htdocs_webon/stw-cgi-rest/`
+> Working directory: `/work/www/htdocs_webon/stw-cgi-rest/`
 
-This appears to be the directory where are all of the available control endpoints are documented. Refer to the extracted firmwre dump in the `Firmware Dumps` folder in the repository.
+This appears to be the directory where are available control endpoints are handled. Refer to the `Firmware Dumps` section in the wiki.
 
 Each `php` file has multiple submenus you'll need to separetely query in order to GET/PUT configuration.
 
-Eg. `http://192.168.0.243/stw-cgi-rest/image/overlay` to GET/PUT the configuration for overlaying the camera time and date on the video stream.
+For example, *`http://192.168.0.243/stw-cgi-rest/image/overlay`* to GET/PUT the configuration for overlaying the camera time and date on the video stream.
 
-The list of files in the working directory are as shows:
+---
+
+## Working directory file list:
 
 `eventsources.php` - Controls for motion/audio detection
 
@@ -21,11 +23,21 @@ The list of files in the working directory are as shows:
 
 `network.php` - DHCP/Static address, Wi-Fi scanning/change
 
+`ptzconfig.php` - Pan/tilt preset settings, privacy mode
+
+`ptzcontrol.php` - Control pan/tilt movement/presets
+
+`recording.php` - Camera recording settings
+
+`sdcard.php` - ???
+
 `security.php` - Changing password (length less than 15 chars.)
 
 `system.php` - Device information, date/time, factory reset, device reboot, firmware update
 
 `transfer.php` - Email notifications, subscription(???)
+
+---
 
 ## Using `cURL`
 
@@ -36,7 +48,9 @@ The list of files in the working directory are as shows:
 
 `-X GET` to query settings
 
-### *EXAMPLE:* Set (PUT) target exposure to `40`
+---
+
+### EXAMPLE: *Set (PUT) target exposure to `40`*
 
 ```bash
 #!/bin/bash
@@ -44,7 +58,7 @@ The list of files in the working directory are as shows:
 # Change IP address to your camera's
 ADDRESS="192.168.0.79"
 
-DATA='{"Channel":"0","Brightness":"40"}'
+DATA='{"Channel":0,"Brightness":40}'
 
 MENU="image"
 SUBMENU="imageenhancements"
@@ -58,7 +72,9 @@ echo
 curl -w "\n%{http_code}\n" -X PUT -d $DATA --digest -u $USERNAME:$PASSWORD http://$ADDRESS/stw-cgi-rest/$MENU/$SUBMENU
 ```
 
-### *EXAMPLE:* Query (GET) current target exposure
+---
+
+### EXAMPLE: *Query (GET) current target exposure*
 
 ```bash
 #!/bin/bash
@@ -78,9 +94,11 @@ echo
 curl -w "\n%{http_code}\n" -X GET --digest -u $USERNAME:$PASSWORD http://$ADDRESS/stw-cgi-rest/$MENU/$SUBMENU
 ```
 
+---
+
 ## Using `python`
 
-### *EXAMPLE:* Set (PUT) target exposure to `40`
+### EXAMPLE: *Set (PUT) target exposure to `40`*
 
 ```python
 import requests
@@ -90,7 +108,7 @@ from getpass import getpass
 # Change IP address to your camera's
 address = "192.168.0.79"
 
-data = {"Channel":"0","Brightness":"40"}
+data = {"Channel":0,"Brightness":40}
 
 menu = "image"
 submenu = "imageenhancements"
@@ -104,7 +122,9 @@ password = str(getpass("Password: "))
 commandResponse = requests.put(str(url), auth=HTTPDigestAuth(str(username), str(password)), data=data)
 ```
 
-### *EXAMPLE:* Query (GET) current target exposure
+---
+
+### EXAMPLE: *Query (GET) current target exposure*
 
 ```python
 import requests
@@ -126,7 +146,3 @@ password = str(getpass("Password: "))
 commandResponse = requests.get(str(url), auth=HTTPDigestAuth(str(username), str(password)))
 print(commandResponse.text)
 ```
-
-## Using `Powershell`
-
-`TODO` - just use Python/POSIX cURL in the meantime.

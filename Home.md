@@ -1,36 +1,35 @@
 > [!NOTE]
-> Current documentation in the repository is currently being migrated. This wiki is **INCOMPLETE**.
+> This wiki is ***incomplete***, as I continue work towards listed goals. This is a 100% spare-time project so activity may be delayed and infrequent. Help and collaboration is welcome!
 
 Samsung announced the discontinuation of the SmartCam line of products and services on December 31, 2024. Since then, camera models sold under this line are now EOL (End-of-life), in addition to applications ceasing functions.
 
 I still have a collection of these fullly functional cameras actively in use, and I do not plan on discarding working devices.
 
-## Goals (in no particular order)
+## Goals
 
-- [ ] Document past, present, and future work regarding these devices
-- [ ] Allow cameras to be locally controlled, "Network-of-Things" devices, at without access to SmartCam servers.
 - [ ] Reverse engineer firmware for discovering available control/setting endpoints
-- [ ] Create a REST API to MQTT bridge for integration with other software (such as smart home controllers such as Home Assistant)
-- [ ] Explore possibility of modified firwmare for devices, (such as restoring locked out functionality like ONVIF PTZ control on the SNH-V6410BN)
-
-> [!WARNING]
-> Everything is still in a very early state, still currently documenting found API controls. (See 'Camera Control')
+- [ ] Allow cameras to be locally controlled, "Network-of-Things" devices without reliance on SmartCam servers.
+- [ ] Create a REST API to MQTT bridge for integration with other software (such as smart home controllers like Home Assistant)
+- [ ] Explore possibility of modified firwmare for devices, such as enabling factory locked features or restoring removed functionality (like ONVIF PTZ control on the SNH-V6410BN)
 
 ## What works?
 
 > [!NOTE]
-> So far, these features have been tested on SNH-V6410BN/SNH-V6414BN/SNH-V6431BN models. Please share any other test results through the issue tracker.
+> Currently, features are tested on SNH-V6410BN/SNH-V6414BN/SNH-V6431BN models. Please share other test results through the issue tracker/discussions.
 
-- Connecting the device to Wi-Fi from a factory default state (WPA2 security with DHCP is the only tested method right now. None/WEP should work like normal, additionally, static IP address assignment may be possible.) **(TODO: Document)**
-- Setting the `admin` user account password after successfully joining the camera to Wi-Fi. (RTSP server and streams become active after this) **(TODO: Document)**
-- Controlling settings of the camera (this includes Pan/Tilt on included models) **(TODO: Document/Build list)**
+- Device setup from factory default state - *TODO: Document*
+  - Includes joining Wi-Fi - *(see the "Packet Capture" labeled section in the meantime)*
+  - Set `admin` account password after joining the device to Wi-Fi (all device functions become active following this)
+- Controlling various settings of the camera - *See "Camera Control" labeled sections of the wiki.*
 - Multiple quality streams from the cameras over RTSP **(TODO: Document)**
-- Two-way audio through RTSP/ONVIF Profile T (Tested with [go2rtc](https://github.com/AlexxIT/go2rtc?tab=readme-ov-file#two-way-audio) **(TODO: Document/Instruct)**
+- Two-way audio through RTSP/ONVIF Profile T (Tested with [go2rtc](https://github.com/AlexxIT/go2rtc?tab=readme-ov-file#two-way-audio)) **(TODO: Document)**
 
 ## What may not work?
 
-- Controlling SD card recording
-- Viewing recorded media on the SD Card (partially dependent on controlling SD card recording. Additionally may also be a feature that only works relayed through SmartCam servers. I did find a couple REST API endpoints relating to browsing through media on the SD Card, but if you cannot enable recording then it is ultimately useless)
+- Changing features not exposed through the REST API
+  - LDC (Lens Distortion Correction)
+- Viewing recorded media on the SD Card
+  - May only work relayed through SmartCam servers
 
 ## What does not work?
 

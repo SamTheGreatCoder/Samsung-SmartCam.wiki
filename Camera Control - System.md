@@ -1,6 +1,6 @@
 # SmartCam Control Endpoints - System Settings (system.php)
 
-All submenus only accept `GET`/`PUT` requests. Any other request type returns a `405` error.
+All submenus only accept `GET`/`PUT` requests, and any other request type returns a `405` error, unless otherwise noted.
 
 ## Device Info submenu
 
@@ -10,16 +10,18 @@ All submenus only accept `GET`/`PUT` requests. Any other request type returns a 
 ### Example `GET` request - `/stw-cgi-rest/system/deviceinfo`
 
 ```json
+{"Model":"SNH-V6410PN","SerialNumber":"xxxxxxxxxxxxxxx","FirmwareVersion":"1.18_180413","BuildDate":"2018.04.13","DeviceType":"NWC","ConnectedMACAddress":"00:16:6C:xx:xx:xx"}
 ```
 
-*???*
-
 ## Date submenu
+
+> [!WARNING]
+> TO FIX: functionality not yet verified.
 
 ### `SyncType`
 
 >[!NOTE]
-> NTP is the only option allowed
+> While there is code for it, the REST API only allows setting NTP.
 
 **Type**: `String`
 
@@ -27,19 +29,19 @@ All submenus only accept `GET`/`PUT` requests. Any other request type returns a 
 
 ---
 
-### `DSTEnable` (Daylight Savings Time)
+### `DSTEnable` *(Daylight Savings Time)*
 
 **Type**: `Boolean`
 
-`true`: Daylight Savings Time offset is applied
+`0`/`False`: Daylight Savings Time offset is not applied
 
-`false`: Daylight Savings Time offset is not applied
+`1`/`True`: Daylight Savings Time offset is applied
 
 ---
 
-### `TimeZoneIndex` (Timezone selection)
+### `TimeZoneIndex` *(Timezone selection)*
 
->[!NOTE]
+> [!WARNING]
 > I do not think this index table is correct.
 
 **Type**: `Integer`
@@ -100,28 +102,32 @@ All submenus only accept `GET`/`PUT` requests. Any other request type returns a 
 
 ---
 
-### Example `GET` request - `/stw-cgi-rest/system/date`
+### Example `GET` request - *`/stw-cgi-rest/system/date`*
 
 ```json
+{"LocalTime":"2020-09-12 04:20:30","UTCTime":"2020-09-12 11:20:30","SyncType":"NTP","DSTEnable":true,"TimeZoneIndex":4,"POSIXTimeZone":"STWT8STWST,M3.2.0\/2,M11.1.0\/2:0:0"}
 ```
 
-*???*
-
-### Example `PUT` request - `/stw-cgi-rest/system/date`
+### Example `PUT` request - *`/stw-cgi-rest/system/date`*
 
 ```json
+TODO
 ```
-
-*???*
 
 ---
 
 ## Factory Reset submenu
 
+> [!WARNING]
+> TO FIX: functionality not yet verified.
+
+>[!NOTE]
+> This submenu ***only*** accepts `PUT` requests.
+
 ### `ExcludeSettings`
 
 > [!NOTE]
-> Do not include this in the request and it should reset everything.
+> Do not include this case in the request and it should reset everything.
 
 **Type**: `String`
 
@@ -129,23 +135,15 @@ All submenus only accept `GET`/`PUT` requests. Any other request type returns a 
 
 ---
 
-## Example `GET` request - `/stw-cgi-rest/system/factoryreset`
-
-```json
-```
-
-*???*
-
 ### Example `PUT` request - `/stw-cgi-rest/system/factoryreset`
 
 ```json
+TODO
 ```
-
-*???*
 
 ## Power submenu
 
->[!NOTE]
+> [!NOTE]
 > This submenu ***only*** accepts `PUT` requests.
 
 ### `Type`
@@ -157,11 +155,16 @@ All submenus only accept `GET`/`PUT` requests. Any other request type returns a 
 ### Example `PUT` request - `/stw-cgi-rest/system/power`
 
 ```json
+TODO
 ```
 
-*???*
-
 ## Firmware Update submenu
+
+> [!WARNING]
+> TO FIX: functionality not yet verified.
+
+> [!WARNING]
+> Not sure how this works considering the servers are no longer accessible. Since requests are made over plain HTTP, rebinding the DNS entry to a  different address should work.
 
 ### `Type`
 
@@ -169,16 +172,66 @@ All submenus only accept `GET`/`PUT` requests. Any other request type returns a 
 
 `"Normal"`: Do a "Normal" firmware update
 
-### Example `GET` request - `/stw-cgi-rest/system/firmwareupdate`
+### Example `GET` request - *`/stw-cgi-rest/system/firmwareupdate`*
 
 ```json
+{"ServerFirmwareVersion":""}
 ```
 
-*???*
+*Since the SmartCam servers are no longer resolvable, this will return empty unless the DNS entry is remapped.*
 
-### Example `PUT` request - `/stw-cgi-rest/system/firmwareupdate`
+### Example `PUT` request - *`/stw-cgi-rest/system/firmwareupdate`*
 
 ```json
+{"Type":"Normal"}
 ```
 
-*???*
+*Performs a "Normal" firmware update???*
+
+## Storage Information submenu
+
+> [!WARNING]
+> TO FIX: functionality not yet verified.
+
+> [!WARNING]
+> TO FIX: Not a clue how this works. Might help if I put a microSD card in and let it record some events.
+
+> [!NOTE]
+> This submenu ***also*** accepts `DELETE` requests. (It is seems for formatting the microSD card.)
+
+### `Storage`
+
+**Type** `Integer`
+
+`1`: Only allowed integer
+
+---
+
+### `Enable`
+
+> [!NOTE]
+> Do not include this case in a `DELETE` request.
+
+**Type:** `Boolean`
+
+`0`/`False`: Do not enable/mount/use the microSD card.
+
+`1`/`True`: Enable/mount and use the microSD card.
+
+---
+
+### Example `GET` request - *`/stw-cgi-rest/system/storageinfo`*
+
+```json
+{"UsedSpace":0,"TotalSpace":0,"Storage.1.Type":"SD","Storage.1.UsedSpace":0,"Storage.1.TotalSpace":0,"Storage.1.Enable":true}
+```
+
+*Total and used space of `0` because I do not have an SD card in the camera. (It probably looks the same way with an SD card inserted but formatted in a compatible manner.)*
+
+---
+
+### Example `PUT` request - *`/stw-cgi-rest/system/storageinfo`*
+
+```json
+TODO
+```
