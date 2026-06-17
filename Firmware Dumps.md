@@ -110,7 +110,7 @@ Download instructions:
 
 ## SmartCam firmware update XML file
 
-### 2024/12/31 `http://www.samsungsmartcam.com/firmware/firmware.xml`
+### 2024/12/31 - `http://www.samsungsmartcam.com/firmware/firmware.xml`
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?> 
